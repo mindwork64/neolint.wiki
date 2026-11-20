@@ -1,0 +1,79 @@
+# LSL support and diagnostics
+
+## Supported language model
+
+The implementation recognizes the seven LSL value types:
+integer, float, string, key, list, vector and rotation.
+
+Supported top-level and runtime structures include:
+
+* Global variable declarations and user-defined functions.
+* default and named states.
+* Event handlers.
+* Blocks, empty statements, if/else, for, while, do-while, jump, return and state changes.
+* Expressions, function calls, assignments, casts and supported literal forms.
+* Lists, vectors and rotations.
+
+The default state is mandatory and must be first and unique. Global declarations and user-defined functions must precede state declarations. Functions without a return value omit the return type; do not write void. A no-parameter function uses () rather than (void).
+
+Detailed grammar, evidence categories and test matrix live in the [grammar document](https://github.com/mindwork64/neolint/blob/main/docs/lsl-grammar.md).
+
+## Current semantic rules
+
+| Rule | Meaning |
+| -- | -- |
+| SEM001 | Duplicate top-level variable/function declarations |
+| SEM002 | Wrong argument count for a known built-in function |
+| SEM003 | Incorrect parameter count/type for a known event handler |
+| SEM004 | Provable argument type mismatch for a known built-in function |
+| SEM005 | Wrong argument count for a known user-defined function |
+| SEM006 | Provable argument type mismatch for a known user-defined function |
+| SEM007 | Duplicate local declaration in the same lexical scope |
+| SEM008 | Return-value presence and provable return-expression type compatibility |
+| SEM009 | Duplicate jump labels within one function/event handler |
+| SEM010 | Undefined or inaccessible jump targets |
+| SEM011 | Value-returning functions that may reach the end without returning |
+| SEM012 | Warning for unresolved variable references in ordinary contexts |
+| SEM013 | Warning for calls to canonical deprecated LSL functions |
+| SEM014 | Unsupported explicit cast when source/target types are known |
+| SEM015 | Incompatible global/local initializer type |
+| SEM016 | Incompatible plain assignment to a declared variable |
+| SEM017 | Invalid arithmetic compound-assignment operand/result types |
+| SEM018 | Invalid vector/rotation component writes |
+| SEM019 | Invalid vector/rotation component reads |
+
+## Conservative behavior
+
+The analyzer reports only what it can prove using the current model.
+
+* Unknown extension function calls and their arguments are excluded from SEM012 undefined-name warnings.
+* Bodies of unknown extension event handlers are skipped by SEM012.
+* Unresolved expression types are not guessed.
+* Unknown SEM011 conditions allow both control-flow outcomes.
+* Unsupported/malformed CFG constructs may cause SEM011 to skip that function.
+* Deprecated function replacement hints are not presented unless an LSL-specific source verifies them.
+
+## Known limitations
+
+* The parser does not build a full AST.
+* Identifier support is currently ASCII-only; non-ASCII outside comments/strings produces a lexical diagnostic.
+* Semantic inference covers a verified subset of LSL type/operator combinations.
+* Simulator-specific extensions are not a complete built-in catalog.
+* SEM011 is bounded and conservative, not a general-purpose interpreter.
+* A clean result is not equivalent to official compiler acceptance.
+
+## Reporting a language gap
+
+When a valid LSL example is rejected or a real error is missed:
+
+1. Preserve the smallest reproducible source example.
+2. Identify whether the issue is lexical, syntactic, symbol resolution, type inference or CFG.
+3. Check behavior against official references; classify historical compiler evidence separately.
+4. Add a focused positive/negative regression test.
+5. Update language-support documentation and the relevant Linear issue.
+
+## Hexadecimal integer literals — added in merged PR #35
+
+Integer literals may be decimal or `0x`/`0X` hexadecimal. Values in `0..=0xFFFFFFFF` are interpreted as signed two's-complement (`0xFFFFFFFF` is `-1`, `0x80000000` is `i32::MIN`); leading zeros are allowed and `e`/`E` are hexadecimal digits. A bare `0x` without a following hex digit is not a hex literal. Values above `0xFFFFFFFF` remain syntactically valid integer tokens, but SEM011 treats them as unknown.
+
+Merged at `8eb7fec0d4e98685290f02f9851d95d853aad213` (PR #35); post-merge CI run #267 passed.
