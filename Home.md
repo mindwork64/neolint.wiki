@@ -28,15 +28,16 @@ Linear project: [https://linear.app/eqstream/project/lsl-linter-7d484d2e9c50](ht
 
 ## Current implementation snapshot — 2026-11-20
 
-* main: `6b007c01c2a27dc6d09f01e549f718dcd6049727`.
+* main: `12d34bbe47c6f2d17896203556561cf4a0285f76`.
 * PR #33 grammar inventory: merged.
 * PR #34 SEM011 constant-integer evaluation: merged.
 * PR #35 hexadecimal integer literals: merged at `8eb7fec0d4e98685290f02f9851d95d853aad213` on 2026-11-20 at 19:27:52 UTC; post-merge [CI run #267](https://github.com/mindwork64/neolint/actions/runs/44802362335) successful.
 * [PR #36](https://github.com/mindwork64/neolint/pull/36) repository PR template and contribution guide: merged at `d343992ac3fdcf1891b7d5d6a3545163bc325f60`; post-merge [CI run #269](https://github.com/mindwork64/neolint/actions/runs/44809261301) successful.
 * [PR #37](https://github.com/mindwork64/neolint/pull/37) symbol-resolution and expression-type coverage: merged at `2d4bb339e5919a0c6768e6fbcef960c86ec554f8`; post-merge [CI run #272](https://github.com/mindwork64/neolint/actions/runs/44816600704) successful.
 * [PR #38](https://github.com/mindwork64/neolint/pull/38) SEM011 CFG hardening: merged at `6b007c01c2a27dc6d09f01e549f718dcd6049727`; post-merge [CI run #275](https://github.com/mindwork64/neolint/actions/runs/44821192996) successful.
+* [PR #61](https://github.com/mindwork64/neolint/pull/61) licensed LSL regression corpus: merged at `12d34bbe47c6f2d17896203556561cf4a0285f76`; post-merge [CI run #282](https://github.com/mindwork64/neolint/actions/runs/44830379352) successful. See the [corpus report](https://github.com/mindwork64/neolint/blob/main/docs/corpus.md).
 * Implemented semantic rules on main: SEM001–SEM019.
-* 278 Rust tests and 3 Python metadata tests pass on main.
+* 283 Rust tests and 3 Python metadata tests pass on main.
 * CLI, JSON output, stdin, directory traversal, rule configuration and CI are implemented.
 * No GitHub Release or stable v1.0.0 has been published.
 * Project source license selection is still pending.
