@@ -42,6 +42,14 @@ Detailed grammar, evidence categories and test matrix live in the [grammar docum
 | SEM018 | Invalid vector/rotation component writes |
 | SEM019 | Invalid vector/rotation component reads |
 
+## Expression type inference
+
+The binary-expression matrix is intentionally partial and conservative. Confirmed combinations include numeric promotion, string/list concatenation, vector dot/cross products, rotation composition, direction-sensitive vector/rotation operations, and scalar-vector multiplication in both operand orders. Unary minus is recognized for numeric, vector and rotation operands.
+
+`rotation * vector` remains unresolved because the pinned compiler expression matrix does not define that combination. Unknown combinations stay unknown and are not assigned guessed types.
+
+Sources: [LSL Vector](https://wiki.secondlife.com/wiki/Vector), [LSL Operators](https://wiki.secondlife.com/wiki/LSL_Operators), and the pinned [lscript_typecheck.cpp](https://github.com/Sei-Lisa/LSL-compiler/blob/62a75b11f084be6aa94cab4a5a57b39909c4dfa9/lscript_typecheck.cpp).
+
 ## Conservative behavior
 
 The analyzer reports only what it can prove using the current model.
