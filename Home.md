@@ -28,13 +28,13 @@ Linear project: [https://linear.app/eqstream/project/lsl-linter-7d484d2e9c50](ht
 
 ## Current implementation snapshot — 2026-11-20
 
-* main: `8eb7fec0d4e98685290f02f9851d95d853aad213`.
+* main: `d343992ac3fdcf1891b7d5d6a3545163bc325f60`.
 * PR #33 grammar inventory: merged.
 * PR #34 SEM011 constant-integer evaluation: merged.
 * PR #35 hexadecimal integer literals: merged at `8eb7fec0d4e98685290f02f9851d95d853aad213` on 2026-11-20 at 19:27:52 UTC; post-merge [CI run #267](https://github.com/mindwork64/neolint/actions/runs/44802362335) successful.
+* [PR #36](https://github.com/mindwork64/neolint/pull/36) repository PR template and contribution guide: merged at `d343992ac3fdcf1891b7d5d6a3545163bc325f60`; post-merge [CI run #269](https://github.com/mindwork64/neolint/actions/runs/44809261301) successful.
 * Implemented semantic rules on main: SEM001–SEM019.
 * 255 Rust tests and 3 Python metadata tests pass on main.
-* [PR #36](https://github.com/mindwork64/neolint/pull/36) (PR acceptance/documentation sync workflow) is open and unmerged; repository template/contributing changes are not shipped.
 * CLI, JSON output, stdin, directory traversal, rule configuration and CI are implemented.
 * No GitHub Release or stable v1.0.0 has been published.
 * Project source license selection is still pending.

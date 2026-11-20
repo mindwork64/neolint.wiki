@@ -1,6 +1,6 @@
 # Development and release workflow
 
-> Repository-side enforcement of the PR checklist and `docs/contributing.md` is proposed in open PR #36 and is not yet merged. Until that PR lands, treat the checklist and post-merge procedure below as the project's documented process rather than an already-shipped repository template.
+The repository-side workflow is now in `main`: [.github/PULL_REQUEST_TEMPLATE.md](https://github.com/mindwork64/neolint/blob/main/.github/PULL_REQUEST_TEMPLATE.md) and [docs/contributing.md](https://github.com/mindwork64/neolint/blob/main/docs/contributing.md).
 
 ## Branch and PR rules
 
@@ -28,7 +28,7 @@ git diff --check
 
 The current GitHub Actions workflow runs the first four commands. `git diff --check` is a manual local/PR check unless CI is changed to include it.
 
-## PR acceptance checklist (proposed in PR #36)
+## PR acceptance checklist
 
 Before accepting a PR:
 
@@ -42,7 +42,7 @@ Before accepting a PR:
 
 ## Post-merge synchronization procedure
 
-This procedure is maintained here while the repository-side contributing guide is pending in PR #36.
+This procedure is also documented in [docs/contributing.md](https://github.com/mindwork64/neolint/blob/main/docs/contributing.md).
 
 1. Record the PR number, merge commit SHA and successful CI run.
 2. Update the relevant GitHub Wiki pages to reflect the merged behavior only.
