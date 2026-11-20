@@ -28,7 +28,7 @@ Task tracker: [GitHub Issues](https://github.com/mindwork64/neolint/issues)
 
 ## Current implementation snapshot — 2026-11-20
 
-* main: `5d3f37b4b73e5b2c2466775d740c4b22e8e90ef2`.
+* main: `61b48c0033ad0c37521739f4d39b1621f4368958`.
 * PR #33 grammar inventory: merged.
 * PR #34 SEM011 constant-integer evaluation: merged.
 * PR #35 hexadecimal integer literals: merged at `8eb7fec0d4e98685290f02f9851d95d853aad213` on 2026-11-20 at 19:27:52 UTC; post-merge [CI run #267](https://github.com/mindwork64/neolint/actions/runs/44802362335) successful.
@@ -37,15 +37,16 @@ Task tracker: [GitHub Issues](https://github.com/mindwork64/neolint/issues)
 * [PR #38](https://github.com/mindwork64/neolint/pull/38) SEM011 CFG hardening: merged at `6b007c01c2a27dc6d09f01e549f718dcd6049727`; post-merge [CI run #275](https://github.com/mindwork64/neolint/actions/runs/44821192996) successful.
 * [PR #61](https://github.com/mindwork64/neolint/pull/61) licensed LSL regression corpus: merged at `12d34bbe47c6f2d17896203556561cf4a0285f76`; post-merge [CI run #282](https://github.com/mindwork64/neolint/actions/runs/44830379352) successful. See the [corpus report](https://github.com/mindwork64/neolint/blob/main/docs/corpus.md).
 * [PR #63](https://github.com/mindwork64/neolint/pull/63) SEM020–SEM022 state/event topology rules: merged at `5d3f37b4b73e5b2c2466775d740c4b22e8e90ef2`; post-merge [CI run #288](https://github.com/mindwork64/neolint/actions/runs/44835799865) successful.
+* [PR #64](https://github.com/mindwork64/neolint/pull/64) grammar edge-case verification and parser recovery: merged at `61b48c0033ad0c37521739f4d39b1621f4368958`; post-merge [CI run #293](https://github.com/mindwork64/neolint/actions/runs/44839015870) successful.
 * Implemented semantic rules on main: SEM001–SEM022.
-* 297 Rust tests and 3 Python metadata tests pass on main.
+* 326 Rust tests and 3 Python metadata tests pass on main.
 * CLI, JSON output, stdin, directory traversal, rule configuration and CI are implemented.
 * No GitHub Release or stable v1.0.0 has been published.
 * Project source license selection is still pending.
 
 ## Roadmap
 
-1. Complete remaining grammar edge cases and malformed-input recovery: [#39](https://github.com/mindwork64/neolint/issues/39), [#47](https://github.com/mindwork64/neolint/issues/47), [#48](https://github.com/mindwork64/neolint/issues/48).
+1. Grammar edge cases and malformed-input recovery: completed in [PR #64](https://github.com/mindwork64/neolint/pull/64); Issues [#47](https://github.com/mindwork64/neolint/issues/47) and [#48](https://github.com/mindwork64/neolint/issues/48) are closed.
 2. Finish semantic coverage and evidence-backed rules: [#43](https://github.com/mindwork64/neolint/issues/43).
 3. Regression corpus: complete in PR #61.
 4. Select and apply the project license: [#54](https://github.com/mindwork64/neolint/issues/54).

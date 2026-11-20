@@ -18,6 +18,12 @@ The default state is mandatory and must be first and unique. Global declarations
 
 Detailed grammar, evidence categories and test matrix live in the [grammar document](https://github.com/mindwork64/neolint/blob/main/docs/lsl-grammar.md).
 
+## Parser recovery
+
+Malformed input produces deterministic syntax diagnostics without a full AST. Recovery tracks delimiter nesting at top level and inside states. A malformed event header/body is skipped through its balanced braces and resumes at the next event-like declaration or the containing state's closing brace; a malformed function body does not consume the following state. Nested parenthesized, list, vector/rotation and argument-expression failures propagate to the containing expression. Conditions, returns, and `for` initializer/increment lists synchronize at their clause or statement boundaries. A missing call close does not consume a following independent statement. EOF errors are reported once, avoiding closing-brace cascades.
+
+Detailed recovery rules and tests are in the [grammar document](https://github.com/mindwork64/neolint/blob/main/docs/lsl-grammar.md#h1-parser-recovery-contract).
+
 ## Current semantic rules
 
 | Rule | Meaning |
