@@ -50,6 +50,19 @@ The binary-expression matrix is intentionally partial and conservative. Confirme
 
 Sources: [LSL Vector](https://wiki.secondlife.com/wiki/Vector), [LSL Operators](https://wiki.secondlife.com/wiki/LSL_Operators), and the pinned [lscript_typecheck.cpp](https://github.com/Sei-Lisa/LSL-compiler/blob/62a75b11f084be6aa94cab4a5a57b39909c4dfa9/lscript_typecheck.cpp).
 
+## SEM011 CFG limits
+
+SEM011 uses an iterative token-derived CFG and evaluates only provable constant integer conditions. Both `&&` and `||` operands are evaluated; no short-circuit simplification is applied. An identifier that resolves to a parameter, local, global, or nested variable is not treated as a canonical constant.
+
+Per-function budgets are:
+
+* 16,384 body tokens;
+* 4,096 CFG nodes;
+* 8,192 CFG edges;
+* 128 recursive CFG levels.
+
+Constant expressions are capped at 128 tokens and 64 nested levels. Exceeding any budget or encountering malformed control flow skips SEM011 for that function without analyzing a partial graph or emitting cascading diagnostics. Later functions continue to be analyzed.
+
 ## Conservative behavior
 
 The analyzer reports only what it can prove using the current model.
