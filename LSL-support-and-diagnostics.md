@@ -41,6 +41,9 @@ Detailed grammar, evidence categories and test matrix live in the [grammar docum
 | SEM017 | Invalid arithmetic compound-assignment operand/result types |
 | SEM018 | Invalid vector/rotation component writes |
 | SEM019 | Invalid vector/rotation component reads |
+| SEM020 | Duplicate canonical event handler within one state |
+| SEM021 | Duplicate named state or confirmed state/global/function/built-in namespace collision |
+| SEM022 | Undefined state-change target in a known event handler |
 
 ## Expression type inference
 
@@ -91,7 +94,7 @@ When a valid LSL example is rejected or a real error is missed:
 2. Identify whether the issue is lexical, syntactic, symbol resolution, type inference or CFG.
 3. Check behavior against official references; classify historical compiler evidence separately.
 4. Add a focused positive/negative regression test.
-5. Update language-support documentation and the relevant Linear issue.
+5. Update language-support documentation and the relevant GitHub Issue.
 
 ## Hexadecimal integer literals — added in merged PR #35
 

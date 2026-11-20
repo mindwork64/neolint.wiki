@@ -46,7 +46,7 @@ This procedure is also documented in [docs/contributing.md](https://github.com/m
 
 1. Record the PR number, merge commit SHA and successful CI run.
 2. Update the relevant GitHub Wiki pages to reflect the merged behavior only.
-3. Update the affected Linear issue: state, acceptance criteria, PR/commit links and remaining work.
+3. Update the affected GitHub Issue: state, acceptance criteria, PR/commit links and remaining work.
 4. Update parent issues only after all required subtasks are complete.
 5. Update project milestones/progress if the delivered scope changes.
 6. If the PR changes architecture, constraints, diagnostics, CLI or release behavior, update the relevant Wiki page as well.
