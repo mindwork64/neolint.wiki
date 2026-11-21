@@ -17,7 +17,7 @@
 11. Event signatures (`SEM003`).
 12. State topology/state-change checks (`SEM020`–`SEM022`).
 13. Unresolved variable warnings (`SEM012`).
-14. Discarded standalone comparisons (`SEM023`); conservative around calls, side effects, used results and syntax errors.
+14. Discarded standalone comparisons (`SEM023`), including unbraced if/else/while/for/do bodies; conservative around conditions, calls, side effects, used results and syntax errors.
 
 `ScopeModel` diagnostics are merged after construction; all other passes append to the same source-ordered vector.
 
