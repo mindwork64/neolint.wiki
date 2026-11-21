@@ -58,6 +58,7 @@ Recovery behavior: [Parser error recovery](Parser-Error-Recovery). Parser diagno
 | `SEM020` | error / semantic | Duplicate canonical event handler in one state. | unknown extension events ignored |
 | `SEM021` | error / semantic | Duplicate named state or state/global/function/built-in collision. | god-only built-ins excluded; `default` is PAR014 |
 | `SEM022` | error / semantic | Undefined state target in known event handler. | function state changes/unknown event bodies skipped |
+| `SEM023` | warning / lint | Standalone comparison expression result is discarded. | only top-level expression statements; calls/side effects/syntax errors skipped |
 
 ## Source and tests
 
