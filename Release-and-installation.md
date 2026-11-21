@@ -13,7 +13,7 @@ macOS, ARM, 32-bit, and other targets are not part of the initial binary release
 
 ## Availability
 
-No stable v1.0.0 release has been published. When a version-tagged GitHub Release is published, use:
+The current package is the `1.0.0` release candidate, but no stable v1.0.0 release has been published. When a version-tagged GitHub Release is published, use:
 
 <https://github.com/mindwork64/neolint/releases>
 
