@@ -29,7 +29,7 @@ Task tracker: [GitHub Issues](https://github.com/mindwork64/neolint/issues)
 
 ## Current implementation snapshot — 2026-11-20
 
-* main: `fd750349f4116a17b799f2fb09959d8014fecf38`.
+* main: `1b508de5601b5f3d90897dfc82daae24b2d7ffa8`.
 * PR #33 grammar inventory: merged.
 * PR #34 SEM011 constant-integer evaluation: merged.
 * PR #35 hexadecimal integer literals: merged at `8eb7fec0d4e98685290f02f9851d95d853aad213` on 2026-11-20 at 19:27:52 UTC; post-merge [CI run #267](https://github.com/mindwork64/neolint/actions/runs/44802362335) successful.
@@ -42,19 +42,20 @@ Task tracker: [GitHub Issues](https://github.com/mindwork64/neolint/issues)
 * [PR #65](https://github.com/mindwork64/neolint/pull/65) cross-platform release artifacts and complete user documentation: merged at `c339f7ae51c4000adcdca2aabd98affeee48381c`; post-merge [CI run #296](https://github.com/mindwork64/neolint/actions/runs/44855428057) successful.
 * [PR #66](https://github.com/mindwork64/neolint/pull/66) Windows release-smoke exit-code hotfix: merged at `aa0b51648d8d210a9abef12b243219f83a63fe8c`; post-merge [CI run #298](https://github.com/mindwork64/neolint/actions/runs/44855866547) successful.
 * [PR #68](https://github.com/mindwork64/neolint/pull/68) GitHub Actions Node 24 migration: merged at `fd750349f4116a17b799f2fb09959d8014fecf38`; post-merge [CI run #302](https://github.com/mindwork64/neolint/actions/runs/44859238429) successful. Actions now use checkout v7, upload-artifact v7 and download-artifact v8.
+* [PR #71](https://github.com/mindwork64/neolint/pull/71) MIT OR Apache-2.0 dual licensing: merged at `1b508de5601b5f3d90897dfc82daae24b2d7ffa8`; post-merge [CI run #306](https://github.com/mindwork64/neolint/actions/runs/44861524917) successful.
 * Implemented semantic rules on main: SEM001–SEM022.
-* 334 Rust tests and 6 Python metadata/docs tests pass on main.
+* 334 Rust tests and 8 Python metadata/docs tests pass on main.
 * CLI, JSON output, stdin, directory traversal, rule configuration and CI are implemented.
 * No GitHub Release or stable v1.0.0 has been published.
 * Manual release workflow [run #8](https://github.com/mindwork64/neolint/actions/runs/44859277557) passed Linux, Windows and uploaded-artifact validation on `main`; publishing was correctly skipped.
-* Project source license selection is still pending.
+* Project source is dual-licensed under MIT OR Apache-2.0; see [LICENSE-MIT](https://github.com/mindwork64/neolint/blob/main/LICENSE-MIT) and [LICENSE-APACHE](https://github.com/mindwork64/neolint/blob/main/LICENSE-APACHE). Vendored Linden Research data retains its separate upstream MIT notice.
 
 ## Roadmap
 
 1. Grammar edge cases and malformed-input recovery: completed in [PR #64](https://github.com/mindwork64/neolint/pull/64); Issues [#47](https://github.com/mindwork64/neolint/issues/47) and [#48](https://github.com/mindwork64/neolint/issues/48) are closed.
 2. Semantic analysis and SEM001–SEM022: completed; parent [#43](https://github.com/mindwork64/neolint/issues/43) is closed.
 3. Regression corpus: complete in PR #61.
-4. Select and apply the project license: [#54](https://github.com/mindwork64/neolint/issues/54).
+4. MIT OR Apache-2.0 project license: completed in PR #71; [#54](https://github.com/mindwork64/neolint/issues/54) is closed.
 5. Linux/Windows release artifacts: completed in PR #65/#66; [#55](https://github.com/mindwork64/neolint/issues/55) is closed.
 6. User documentation and diagnostic catalog: completed in PR #65; [#56](https://github.com/mindwork64/neolint/issues/56) is closed.
 7. Enforce PR acceptance and post-merge GitHub synchronization as part of the development workflow.

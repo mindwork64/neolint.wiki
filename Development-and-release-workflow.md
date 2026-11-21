@@ -72,7 +72,7 @@ The v1.0.0 release requires:
 
 * Grammar and semantic-analysis parent tasks complete.
 * Licensed real-world regression corpus in CI.
-* Project license selected and applied.
+* [x] Project license selected and applied: MIT OR Apache-2.0.
 * Supported platform release builds with smoke tests and SHA-256 checksums.
 * User docs and complete diagnostic reference.
 * Final acceptance report on an exact candidate commit.
