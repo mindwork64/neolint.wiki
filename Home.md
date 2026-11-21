@@ -59,6 +59,7 @@ Neolint is a deterministic, offline-by-default, CLI-only Rust linter for Linden 
 
 ## Current snapshot
 
-* Repository main: `3b03181d2b723b8374a82342e7fc09f6ef30619c`
+* Repository main: `2d57445def89905812480ea170b0facd2f85e076`
 * Latest published release: `v1.0.0`
-* Technical CI documentation includes the release-enablement workflow changes under review.
+* [PR #75](https://github.com/mindwork64/neolint/pull/75) merged the Rust internals documentation, technical Wiki and hardened CI/release workflow at `2d57445def89905812480ea170b0facd2f85e076`; post-merge [CI run #318](https://github.com/mindwork64/neolint/actions/runs/44933026942) passed.
+* Main validation: 334 Rust tests and 9 Python tests pass.
