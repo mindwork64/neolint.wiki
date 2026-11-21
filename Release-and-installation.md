@@ -17,7 +17,7 @@ Neolint v1.0.0 is published. Download the release assets from:
 
 <https://github.com/mindwork64/neolint/releases>
 
-The release workflow is [.github/workflows/release.yml](https://github.com/mindwork64/neolint/blob/main/.github/workflows/release.yml). A manual `workflow_dispatch` builds and smoke-tests both native targets without publishing. Publishing requires a `v*` tag push and validates the tag against the Cargo package version.
+The release workflow is [.github/workflows/release.yml](https://github.com/mindwork64/neolint/blob/main/.github/workflows/release.yml). A manual `workflow_dispatch` builds and smoke-tests both native targets without publishing. Publication requires an explicit dispatch with `publish=true` on a `v*` tag after build and artifact validation succeed; a tag push alone never publishes.
 
 ## Install on Linux x86_64
 
@@ -77,4 +77,4 @@ Normal linting is offline and has no runtime dependencies.
 * [Configuration](https://github.com/mindwork64/neolint/blob/main/docs/configuration.md)
 * [Diagnostics](https://github.com/mindwork64/neolint/blob/main/docs/diagnostics.md)
 * [Troubleshooting](https://github.com/mindwork64/neolint/blob/main/docs/troubleshooting.md)
-* [Release engineering](https://github.com/mindwork64/neolint/blob/main/docs/releasing.md)
+* [Release pipeline](Release-Pipeline)

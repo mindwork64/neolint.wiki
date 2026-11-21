@@ -18,7 +18,7 @@ The binary is:
 * Linux/macOS: `target/release/neolint`
 * Windows: `target/release/neolint.exe`
 
-No stable release has been published yet. See [Release and installation](Release-and-installation) for the supported Linux/Windows artifacts, installation, checksums and current workflow status. Repository-level detailed references are also available in `docs/getting-started.md`, `docs/cli-reference.md` and `docs/diagnostics.md`.
+Neolint v1.0.0 is published. See [Release and installation](Release-and-installation) for supported Linux/Windows artifacts, installation, checksums and workflow status. Repository-level references: `docs/getting-started.md`, `docs/cli-reference.md` and `docs/diagnostics.md`.
 
 ## Basic usage
 
