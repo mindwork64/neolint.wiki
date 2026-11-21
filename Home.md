@@ -29,7 +29,7 @@ Task tracker: [GitHub Issues](https://github.com/mindwork64/neolint/issues)
 
 ## Current implementation snapshot — 2026-11-20
 
-* main: `aa0b51648d8d210a9abef12b243219f83a63fe8c`.
+* main: `fd750349f4116a17b799f2fb09959d8014fecf38`.
 * PR #33 grammar inventory: merged.
 * PR #34 SEM011 constant-integer evaluation: merged.
 * PR #35 hexadecimal integer literals: merged at `8eb7fec0d4e98685290f02f9851d95d853aad213` on 2026-11-20 at 19:27:52 UTC; post-merge [CI run #267](https://github.com/mindwork64/neolint/actions/runs/44802362335) successful.
@@ -41,11 +41,12 @@ Task tracker: [GitHub Issues](https://github.com/mindwork64/neolint/issues)
 * [PR #64](https://github.com/mindwork64/neolint/pull/64) grammar edge-case verification and parser recovery: merged at `61b48c0033ad0c37521739f4d39b1621f4368958`; post-merge [CI run #293](https://github.com/mindwork64/neolint/actions/runs/44839015870) successful.
 * [PR #65](https://github.com/mindwork64/neolint/pull/65) cross-platform release artifacts and complete user documentation: merged at `c339f7ae51c4000adcdca2aabd98affeee48381c`; post-merge [CI run #296](https://github.com/mindwork64/neolint/actions/runs/44855428057) successful.
 * [PR #66](https://github.com/mindwork64/neolint/pull/66) Windows release-smoke exit-code hotfix: merged at `aa0b51648d8d210a9abef12b243219f83a63fe8c`; post-merge [CI run #298](https://github.com/mindwork64/neolint/actions/runs/44855866547) successful.
+* [PR #68](https://github.com/mindwork64/neolint/pull/68) GitHub Actions Node 24 migration: merged at `fd750349f4116a17b799f2fb09959d8014fecf38`; post-merge [CI run #302](https://github.com/mindwork64/neolint/actions/runs/44859238429) successful. Actions now use checkout v7, upload-artifact v7 and download-artifact v8.
 * Implemented semantic rules on main: SEM001–SEM022.
 * 334 Rust tests and 6 Python metadata/docs tests pass on main.
 * CLI, JSON output, stdin, directory traversal, rule configuration and CI are implemented.
 * No GitHub Release or stable v1.0.0 has been published.
-* Manual release workflow [run #4](https://github.com/mindwork64/neolint/actions/runs/44855902099) passed Linux and Windows builds/smoke tests; publishing was correctly skipped.
+* Manual release workflow [run #8](https://github.com/mindwork64/neolint/actions/runs/44859277557) passed Linux, Windows and uploaded-artifact validation on `main`; publishing was correctly skipped.
 * Project source license selection is still pending.
 
 ## Roadmap
