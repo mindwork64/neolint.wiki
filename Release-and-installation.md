@@ -13,7 +13,7 @@ macOS, ARM, 32-bit, and other targets are not part of the initial binary release
 
 ## Availability
 
-The current package is the `1.0.0` release candidate, but no stable v1.0.0 release has been published. When a version-tagged GitHub Release is published, use:
+Neolint v1.0.0 is published. Download the release assets from:
 
 <https://github.com/mindwork64/neolint/releases>
 

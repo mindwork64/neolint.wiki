@@ -29,7 +29,7 @@ Task tracker: [GitHub Issues](https://github.com/mindwork64/neolint/issues)
 
 ## Current implementation snapshot — 2026-11-20
 
-* main: `e6901f9a934836e4210adb53c8207e88e309555e`.
+* main: `df76690a8d44f958cbf487ea501829c698682ddc`.
 * PR #33 grammar inventory: merged.
 * PR #34 SEM011 constant-integer evaluation: merged.
 * PR #35 hexadecimal integer literals: merged at `8eb7fec0d4e98685290f02f9851d95d853aad213` on 2026-11-20 at 19:27:52 UTC; post-merge [CI run #267](https://github.com/mindwork64/neolint/actions/runs/44802362335) successful.
@@ -44,11 +44,12 @@ Task tracker: [GitHub Issues](https://github.com/mindwork64/neolint/issues)
 * [PR #68](https://github.com/mindwork64/neolint/pull/68) GitHub Actions Node 24 migration: merged at `fd750349f4116a17b799f2fb09959d8014fecf38`; post-merge [CI run #302](https://github.com/mindwork64/neolint/actions/runs/44859238429) successful. Actions now use checkout v7, upload-artifact v7 and download-artifact v8.
 * [PR #71](https://github.com/mindwork64/neolint/pull/71) MIT OR Apache-2.0 dual licensing: merged at `1b508de5601b5f3d90897dfc82daae24b2d7ffa8`; post-merge [CI run #306](https://github.com/mindwork64/neolint/actions/runs/44861524917) successful.
 * [PR #72](https://github.com/mindwork64/neolint/pull/72) v1.0.0 release preparation: merged at `e6901f9a934836e4210adb53c8207e88e309555e`; post-merge [CI run #309](https://github.com/mindwork64/neolint/actions/runs/44863789098) successful.
+* [PR #73](https://github.com/mindwork64/neolint/pull/73) post-release v1.0.0 documentation: merged at `df76690a8d44f958cbf487ea501829c698682ddc`; post-merge [CI run #311](https://github.com/mindwork64/neolint/actions/runs/44864665052) successful.
 * Implemented semantic rules on main: SEM001–SEM022.
 * 334 Rust tests and 9 Python metadata/docs tests pass on main.
 * CLI, JSON output, stdin, directory traversal, rule configuration and CI are implemented.
-* Current package version is `1.0.0` (release candidate). No GitHub Release or stable v1.0.0 has been published.
-* Manual release workflow [run #12](https://github.com/mindwork64/neolint/actions/runs/44863826979) passed Linux, Windows and uploaded-artifact validation on `main`; publishing was correctly skipped. The candidate produces `neolint-v1.0.0-*` archives.
+* **neolint v1.0.0 is published:** [GitHub Release](https://github.com/mindwork64/neolint/releases/tag/v1.0.0). Linux and Windows archives and SHA-256 checksum files are attached.
+* Tag-triggered release workflow [run #13](https://github.com/mindwork64/neolint/actions/runs/44864402084) passed Linux, Windows, artifact validation and publishing on tag `v1.0.0` at `e6901f9a934836e4210adb53c8207e88e309555e`.
 * Project source is dual-licensed under MIT OR Apache-2.0; see [LICENSE-MIT](https://github.com/mindwork64/neolint/blob/main/LICENSE-MIT) and [LICENSE-APACHE](https://github.com/mindwork64/neolint/blob/main/LICENSE-APACHE). Vendored Linden Research data retains its separate upstream MIT notice.
 
 ## Roadmap
@@ -60,7 +61,7 @@ Task tracker: [GitHub Issues](https://github.com/mindwork64/neolint/issues)
 5. Linux/Windows release artifacts: completed in PR #65/#66; [#55](https://github.com/mindwork64/neolint/issues/55) is closed.
 6. User documentation and diagnostic catalog: completed in PR #65; [#56](https://github.com/mindwork64/neolint/issues/56) is closed.
 7. Enforce PR acceptance and post-merge GitHub synchronization as part of the development workflow.
-8. Final acceptance [#58](https://github.com/mindwork64/neolint/issues/58) is closed; v1.0.0 release preparation [#59](https://github.com/mindwork64/neolint/issues/59) is complete in PR #72. No v1.0.0 tag or public release has been created; publication remains separately gated.
+8. Final acceptance [#58](https://github.com/mindwork64/neolint/issues/58) is closed; neolint v1.0.0 was published with [#59](https://github.com/mindwork64/neolint/issues/59) closed.
 
 ## Sources of truth
 
