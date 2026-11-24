@@ -19,12 +19,12 @@ This Wiki is the maintainer-oriented technical reference: architecture, modules,
 | Current architecture | [Overview](Overview) · [Architecture](Architecture) · [Execution pipeline](Execution-Pipeline) |
 | Engines | [Engine selection and Compare](Engine-Selection-and-Compare) · [AST parser](AST-Parser) · [AST semantic analyzer](AST-Semantic-Analyzer) |
 | Historical implementation | [Legacy parser](Parser) · [Legacy semantic analyzer](Semantic-Analyzer) |
-| Preprocessor | [Preprocessor and source mapping](Preprocessor-and-Source-Mapping) · [Firestorm profile](https://github.com/mindwork64/neolint/blob/main/docs/firestorm-preprocessor.md) |
+| Preprocessor | [Preprocessor and source mapping](Preprocessor-and-Source-Mapping) · [Firestorm profile](Firestorm-preprocessor) |
 | Diagnostics | [Diagnostic model](Diagnostic-Model) · [Diagnostic reference](Diagnostic-Reference) |
 | Public API | [Library API](Library-API) |
 | Development | [Repository structure](Repository-Structure) · [Testing](Testing-Strategy) · [CI](CI-and-GitHub-Actions) |
 | Delivery | [Release and installation](Release-and-installation) · [Release pipeline](Release-Pipeline) |
-| User documentation | [Getting started](Getting-started-and-CLI-reference) · [LSL support](LSL-support-and-diagnostics) |
+| User documentation | [Getting started](Getting-started) · [CLI reference](Getting-started-and-CLI-reference) · [Configuration](Configuration) · [LSL support](Language-Support) · [Diagnostic reference](Diagnostic-Reference) |
 
 ## Current snapshot
 
