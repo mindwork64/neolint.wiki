@@ -1,22 +1,25 @@
 # Scope and type system
 
-## Scope model
+Neolint currently has two independent semantic implementations.
 
-`ScopeModel` assigns every token an innermost lexical scope. Scopes have parent links and variable maps from name to declaration bindings. Function/event parameters, globals, locals, and nested blocks are registered during construction. Shadowing is legal in nested scopes; duplicate names in one scope produce `SEM007` (or `SEM001` at top level).
+## AST scope model
 
-`scope_at[index]` supports resolution and jump-target accessibility. A jump target is valid only in the same function/event and an enclosing lexical scope; jumping into a child block is rejected by `SEM010`.
+The AST engine builds its ScopeTree from typed declarations and lexical nesting. Scope lookup accounts for source position, declaration order and shadowing. A per-scope name index accelerates lookup while preserving the reference linear-resolution semantics, covered by equivalence tests.
 
-## Type inference
+The AST type/fact layer collects user function signatures and expression information used by call checks, initializer/assignment rules, component access, unresolved names and other semantic passes.
 
-`infer_expression_type` returns `Option<&str>`; `None` means "not provable". It handles:
+## Legacy scope model
 
-* literals and canonical built-in constants;
-* explicit casts and known function returns;
-* declared variables and component reads;
-* selected binary expressions using the verified operator/type matrix.
+The Legacy engine retains its historical token-based scope representation. It is not a wrapper around AST and does not consume AST scopes.
 
-Implicit conversions are intentionally limited to `integer -> float` and `string -> key`. Unknown or unsupported combinations stay unresolved and suppress dependent type diagnostics.
+## Shared policy
 
-## Component types
+Both implementations are conservative:
+- Unknown extension APIs are not assigned guessed signatures.
+- Unresolved expressions are skipped when a rule cannot prove a type.
+- Lexical shadowing and declaration ordering are respected.
+- Resource limits bound analysis.
 
-Vector `.x/.y/.z` and rotation `.x/.y/.z/.s` reads are `float`. Invalid/unknown component access is handled by SEM018/SEM019; writes and reads are distinct responsibilities.
+For AST internals, see src/ast_semantic/scopes.rs and src/ast_semantic/types.rs. For the Legacy implementation, see src/semantic.rs and its helper modules.
+
+See [AST semantic analyzer](AST-Semantic-Analyzer), [Legacy semantic analyzer](Semantic-Analyzer) and [Diagnostic reference](Diagnostic-Reference).

@@ -1,29 +1,28 @@
 # Diagnostic model
 
-`src/diagnostic.rs` defines the stable output contract.
+Neolint diagnostics carry a stable code, severity, kind, message and source span. Rendered diagnostics preserve source provenance so transformed input can still identify the original file.
 
-```rust
-pub struct Diagnostic {
-    pub code: &'static str,
-    pub severity: Severity,
-    pub kind: DiagnosticKind,
-    pub message: String,
-    pub span: Span,
-}
-```
+## Coordinate spaces
 
-* `code` — stable family/code (`LEX000`, `PAR007`, `SEM004`).
-* `severity` — `error`, `warning`, or `info`; configuration may override it.
-* `kind` — `lexical`, `syntax`, `semantic`, or `lint`.
-* `message` — human-readable explanation.
-* `span` — zero-based UTF-8 byte offsets plus one-based start/end lines and columns.
+- Lexer/parser/semantic findings on prepared input initially use UTF-8 byte offsets in the prepared buffer.
+- The owning SourceMap resolves prepared spans to original SourceManager file IDs and original source ranges.
+- Preprocessor findings already use original-file SourceSpans and bypass prepared-span mapping.
+- Related locations are original-file spans belonging to the same AnalysisUnit.
 
-`Diagnostic::lexical` constructs an error-level lexical finding. Human output is `file:line:column: severity[code]: message`; JSON serializes `file`, `code`, `severity`, `kind`, `message`, `line`, `column`, `end_line`, `end_column`, `start`, `end`.
+A span must never be resolved against a different unit's source map.
 
-## Ordering and configuration
+## Internal sentinels
 
-Diagnostics are emitted in deterministic pass/source order. `LintConfig::apply` removes disabled codes and then applies severity overrides in place. The CLI decides exit code 1 only from remaining `Severity::Error` findings; warnings and info are non-failing by default.
+PAR999 and SEM999 are defensive internal sentinel codes used by parser/engine tests and invalid-span resolution paths. They are not public lint rules and are intentionally absent from the user-facing diagnostic catalog. PRE016 is the opposite case: it remains documented as an intentionally unused public preprocessor code.
 
-## Source ranges
+## Kinds and compatibility
 
-`Span` documents the intended positions. `start`/`end` are byte offsets, not character indexes or display columns. One-based columns are suitable for human/JSON display. EOF diagnostics point at the EOF sentinel.
+Preprocessor diagnostics retain kind syntax for JSON v1 compatibility. Genuine PRE findings additionally expose origin = preprocessor. The CLI-generated PRE039 aggregate cap diagnostic does not carry that origin field.
+
+SEM diagnostics use semantic or lint kinds according to their rule category. Severity is configurable; the diagnostic catalog documents defaults.
+
+## JSON v1
+
+JSON preserves the established fields and adds optional origin and related properties. Related entries include the originating file, label, byte range and line/column information. Existing consumers that ignore unknown optional fields remain compatible.
+
+See the canonical [JSON output contract](https://github.com/mindwork64/neolint/blob/main/docs/cli-reference.md#json-output) and [diagnostic catalog](Diagnostic-Reference).

@@ -1,51 +1,25 @@
 # Release pipeline
 
-## Targets
+The authoritative release automation is .github/workflows/release.yml.
 
-* `x86_64-unknown-linux-gnu` — native Ubuntu build, `.tar.gz`
-* `x86_64-pc-windows-msvc` — native Windows MSVC build, `.zip`
+## Flow
 
-Other platforms/architectures are not part of the initial release matrix.
+1. Build release binaries for the supported targets.
+2. Run the release validation/smoke checks.
+3. Package target-specific archives.
+4. Generate SHA-256 checksum files.
+5. Validate archive contents and naming.
+6. Publish a GitHub Release only when the workflow is explicitly dispatched with publishing enabled for a valid version tag.
 
-## Build and validation
+Tag builds and publication are separate actions. A tag alone does not automatically publish a release.
 
-A tag push or manual dispatch builds both targets, runs release-binary smoke tests, packages, computes SHA-256, and uploads artifacts. The validation job then re-downloads the artifacts and verifies:
+## Current targets
 
-* exact archive/checksum names;
-* SHA-256 values;
-* Linux archive contains `neolint`;
-* Windows archive contains `neolint.exe`;
-* for tag refs, tag equals `v` + `cargo metadata` package version.
+- x86_64-unknown-linux-gnu
+- x86_64-pc-windows-msvc
 
-## Publication gate
+## Current version
 
-Tag pushes do **not** publish. A maintainer must dispatch `Release artifacts` on the version tag with `publish=true`. The publish job:
+v1.1.0 is the current stable release in this Wiki snapshot. Do not reuse or move an existing stable tag. Update release notes, version metadata and assets together.
 
-1. runs only after build and validation succeed;
-2. requires a `refs/tags/v*` ref;
-3. requires the tag/version match;
-4. re-checks required assets;
-5. refuses an existing release rather than overwriting assets;
-6. creates the GitHub Release with the workflow token.
-
-There is no configured GitHub Environment/required reviewer; do not claim one exists. Explicit dispatch plus tag/version/asset checks are the current approval gate.
-
-## Artifact naming
-
-```text
-neolint-v<version>-x86_64-unknown-linux-gnu.tar.gz
-neolint-v<version>-x86_64-unknown-linux-gnu.tar.gz.sha256
-neolint-v<version>-x86_64-pc-windows-msvc.zip
-neolint-v<version>-x86_64-pc-windows-msvc.zip.sha256
-```
-
-Checksums are generated after packaging from the exact uploaded archive. v1.0.0 is published at <https://github.com/mindwork64/neolint/releases/tag/v1.0.0>.
-
-## Before a future release
-
-* owner authorization is explicit;
-* Cargo version and tag match;
-* CI and native matrix pass on the exact commit;
-* artifacts/checksums/contents validate;
-* README/Wiki and release notes describe the same supported behavior;
-* no release blocker remains.
+See [CI and GitHub Actions](CI-and-GitHub-Actions), [Release and installation](Release-and-installation) and the [workflow source](https://github.com/mindwork64/neolint/blob/main/.github/workflows/release.yml).

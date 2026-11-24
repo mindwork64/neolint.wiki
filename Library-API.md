@@ -1,35 +1,38 @@
 # Library API
 
-The crate is usable without the CLI:
+The Rust library is the reusable analysis core. The CLI is only one consumer of it.
 
-```rust
-use neolint::{analyze, lex, parse};
+## Crate surface
 
-let (tokens, lexical) = lex(source);
-let syntax = parse(&tokens);
-let semantic = analyze(&tokens);
-```
+src/lib.rs exports public modules and re-exports the primary entry points for:
 
-## Public surface
+- Lexer and tokens.
+- Legacy parser and semantic analyzer.
+- Typed AST parser and AST semantic analyzer.
+- AnalysisRun and per-unit pipeline types.
+- AnalysisEngine, Compare fingerprints and reports.
+- PreprocessSettings, PreprocessDialect, PreparedSource and related locations.
+- SourceManager, SourceMap, AnalysisUnit and line indexes.
+- RenderedDiagnostic and source-resolution adapters.
 
-| Item | Purpose |
-| --- | --- |
-| `lex(&str) -> (Vec<Token>, Vec<Diagnostic>)` | Tokenize UTF-8 source and return lexical diagnostics. |
-| `parse(&[Token]) -> Vec<Diagnostic>` | Validate syntax and recover at bounded boundaries. |
-| `analyze(&[Token]) -> Vec<Diagnostic>` | Run conservative semantic checks. |
-| `Token`, `TokenKind` | Lexer output model. |
-| `Diagnostic`, `DiagnosticKind`, `Severity`, `Span` | Stable finding model. |
-| `LintConfig` | Parse/apply disable and severity overrides. |
-| `builtins::definitions()` | Process-wide vendored metadata index. |
+## Pipeline usage model
 
-The crate has no runtime dependencies and performs no network I/O. `lex` retains an `Eof` token; both parser and semantic pass expect that sentinel.
+AnalysisRun supports adding legacy, prepared and preprocessed input from files, text or readers. The analysis call is selected explicitly:
 
-## Guarantees
+- analyze() — historical Legacy analysis.
+- analyze_with_engine() — selected AST, Legacy or Compare engine.
+- analyze_with_engine_options() — engine selection plus display/suppression options.
 
-* Deterministic output for the same token stream.
-* Stable diagnostic codes and one-based line/column positions.
-* Unknown/ambiguous semantic information is represented as "unknown", not a guessed type.
-* Language problems are diagnostics, not Rust `Result` errors.
-* Recovery is bounded; malformed input does not cause infinite loops or panics in tested cases.
+Prepared and preprocessed methods preserve the paired source map and unit identity. AST and Compare require prepared-source analysis; the direct plain Legacy path remains available.
 
-Rust API docs: <https://docs.rs/neolint> (when published) and local `cargo doc --no-deps`.
+## Configuration
+
+LintConfig holds the engine, preprocessing selection, dialect, include directories, disabled rules and severity overrides. PreprocessSettings carries lower-level preprocessing mode and optional Firestorm gates.
+
+## API boundaries
+
+The library does not expose the CLI's JSON renderer as the primary analysis API. Consumers should use structured diagnostics and source resolution rather than shelling out and scraping human output.
+
+The text APIs represent supplied text as an analysis source; callers that need filesystem-relative include resolution should use file/path-aware input methods. The current API does not provide a general unsaved-file overlay for replacing arbitrary included files.
+
+For exact signatures, inspect [src/lib.rs](https://github.com/mindwork64/neolint/blob/main/src/lib.rs), [pipeline.rs](https://github.com/mindwork64/neolint/blob/main/src/pipeline.rs) and the generated [Rust API documentation](https://docs.rs/neolint).

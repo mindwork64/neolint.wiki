@@ -1,32 +1,29 @@
 # Design decisions and limitations
 
-## Offline and deterministic
+## Decisions in the v1.1.0 stable release
 
-All language metadata is vendored. Normal analysis performs no network I/O. Path traversal is sorted and deduplicated. No timestamps or environment-dependent data affect diagnostics.
+- AST is the default analysis engine.
+- Legacy remains available as an independent compatibility engine.
+- Compare is a migration/maintenance aid, not a third merged engine.
+- A shared lexer feeds the selected parser.
+- Preparation is explicit: identity mapping by default for AST, full preprocessing only when requested.
+- Source provenance is unit-scoped; prepared spans are resolved through the owning SourceMap.
+- Preprocessor diagnostics retain JSON kind syntax for v1 compatibility and use the additive origin field.
+- Resource limits are explicit and tested at boundaries.
+- Unknown extension APIs and unresolved types/values are not guessed.
 
-## Token-based, no full AST
+## Accepted limitations
 
-The parser validates syntax and recovery directly on tokens. Semantic passes reconstruct scopes, type facts, state topology, and a bounded CFG where needed. This keeps the analyzer small and resilient but limits whole-program reasoning.
+- Neolint is not the official LSL compiler or simulator.
+- Some simulator extensions are intentionally unknown.
+- Semantic inference is conservative and does not attempt full compiler type inference.
+- Control-flow and call-graph checks are bounded and intentionally fail closed in unreliable cases.
+- Remote/network includes are not loaded.
+- No autofix or runtime execution is provided.
+- Legacy remains separate; removing it requires a future compatibility decision.
 
-## Conservative semantics
+## Performance interpretation
 
-The analyzer intentionally reports only provable issues. Unknown extension functions, unknown extension event bodies, unresolved types, and uncertain values are skipped. SEM012 is a warning because environments may provide symbols. Type inference is partial, not a full LSL type checker.
+The committed benchmark suite measures both small and synthetic stress workloads on a single Linux x86_64 host. It is not a cross-platform performance guarantee. An IDE-like save-and-lint experiment on a 1,234-line Firestorm script measured median save+CLI-lint cycles of approximately 9.33 ms Legacy, 9.92 ms AST and 10.94 ms Compare on the same host. These are fresh-process measurements, not incremental editor analysis.
 
-## Parser recovery
-
-Recovery preserves later independent constructs when delimiter structure permits. It is heuristic for unbalanced outer braces and does not reconstruct missing syntax. Resource/progress guarantees prevent infinite loops; tests cover bounded stress and EOF.
-
-## Language-boundary limits
-
-* State changes inside user functions are not diagnosed.
-* God-only built-ins are excluded from namespace collision checks.
-* Comma-separated declarations and some historical initializer restrictions remain documented uncertainties.
-* Parser/analyzer behavior is not a guarantee of modern simulator compatibility.
-
-## Non-goals
-
-No GUI, TUI, web UI, IDE/LSP, autofix, or full compiler implementation. A clean lint result does not guarantee official compiler acceptance.
-
-## Release model
-
-Release artifacts are built natively on Linux and Windows; publication is explicitly gated and validated. See [Release pipeline](Release-Pipeline).
+See [Performance characteristics](Performance-Characteristics), [AST stabilization evidence](https://github.com/mindwork64/neolint/blob/main/docs/architecture/ast-stabilization.md) and [Language support](LSL-support-and-diagnostics).

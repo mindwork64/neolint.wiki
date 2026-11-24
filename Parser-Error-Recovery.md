@@ -1,4 +1,6 @@
-# Parser error recovery
+# Legacy parser error recovery
+
+> This page describes recovery in the historical token-based parser. The AST parser has its own recovery implementation; see [AST parser](AST-Parser).
 
 Recovery is delimiter-aware and designed to preserve later independent constructs.
 
@@ -17,4 +19,7 @@ Every loop consumes a token, returns, or reaches a boundary. The first EOF error
 
 ## Tests
 
-`src/parser.rs::tests` covers malformed handlers/functions/states, malformed arguments/expressions/lists/vectors, conditions/returns/for clauses, repeated malformed statements, and deep nesting. `tests/grammar_inventory.rs` covers cross-construct recovery and EOF cases.
+`Legacy parser unit tests` covers malformed handlers/functions/states, malformed arguments/expressions/lists/vectors, conditions/returns/for clauses, repeated malformed statements, and deep nesting. `tests/grammar_inventory.rs` covers cross-construct recovery and EOF cases.
+
+
+For the AST parser, inspect src/ast/parser.rs and its dedicated parser tests. Do not assume the two recovery implementations share synchronization behavior.

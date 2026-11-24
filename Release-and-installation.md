@@ -1,80 +1,25 @@
 # Release and installation
 
-## Supported binary targets
+## Current stable release
 
-Initial downloadable releases target:
+The latest stable release covered by this Wiki snapshot is **v1.1.0**.
 
-| Platform | Rust target | Archive |
-| --- | --- | --- |
-| Linux x86_64 | `x86_64-unknown-linux-gnu` | `neolint-v<version>-x86_64-unknown-linux-gnu.tar.gz` |
-| Windows x86_64 | `x86_64-pc-windows-msvc` | `neolint-v<version>-x86_64-pc-windows-msvc.zip` |
+- [Release notes and assets](https://github.com/mindwork64/neolint/releases/tag/v1.1.0)
+- [All releases](https://github.com/mindwork64/neolint/releases)
 
-macOS, ARM, 32-bit, and other targets are not part of the initial binary release.
+## Supported prebuilt targets
 
-## Availability
+| Target | Archive |
+| --- | --- |
+| Linux x86_64 | neolint-v1.1.0-x86_64-unknown-linux-gnu.tar.gz |
+| Windows x86_64 | neolint-v1.1.0-x86_64-pc-windows-msvc.zip |
 
-Neolint v1.0.0 is published. Download the release assets from:
+Each archive has an adjacent SHA-256 checksum file. The repository getting-started guide documents verification and installation.
 
-<https://github.com/mindwork64/neolint/releases>
+## Release contents
 
-The release workflow is [.github/workflows/release.yml](https://github.com/mindwork64/neolint/blob/main/.github/workflows/release.yml). A manual `workflow_dispatch` builds and smoke-tests both native targets without publishing. Publication requires an explicit dispatch with `publish=true` on a `v*` tag after build and artifact validation succeed; a tag push alone never publishes.
+v1.1.0 promotes the independent typed-AST engine to the default. Legacy remains available explicitly, and Compare remains a differential maintenance mode. The release includes the preprocessing/source-map pipeline, Firestorm profile, diagnostic JSON v1 additions and AST-only SEM024–SEM026 checks.
 
-## Install on Linux x86_64
+## Scope
 
-```sh
-tar -xzf neolint-v<version>-x86_64-unknown-linux-gnu.tar.gz
-chmod +x neolint
-./neolint --version
-mkdir -p "$HOME/.local/bin"
-install -m 755 neolint "$HOME/.local/bin/neolint"
-```
-
-Ensure `$HOME/.local/bin` is on `PATH`.
-
-## Install on Windows x86_64
-
-```powershell
-Expand-Archive .\neolint-v<version>-x86_64-pc-windows-msvc.zip -DestinationPath .
-.\neolint.exe --version
-$env:Path += ";$PWD"
-neolint --version
-```
-
-Persist the directory in the user `PATH` only if it is a stable installation location.
-
-## Verify checksums
-
-Each archive has a `.sha256` file generated after packaging.
-
-Linux:
-
-```sh
-sha256sum -c neolint-v<version>-x86_64-unknown-linux-gnu.tar.gz.sha256
-```
-
-Windows:
-
-```powershell
-$expected = (Get-Content .\neolint-v<version>-x86_64-pc-windows-msvc.zip.sha256).Split()[0]
-(Get-FileHash .\neolint-v<version>-x86_64-pc-windows-msvc.zip -Algorithm SHA256).Hash.ToLower() -eq $expected
-```
-
-## Build from source
-
-With stable Rust:
-
-```sh
-cargo build --release
-./target/release/neolint --version
-```
-
-Normal linting is offline and has no runtime dependencies.
-
-## Detailed repository documentation
-
-* [Getting started](https://github.com/mindwork64/neolint/blob/main/docs/getting-started.md)
-* [CLI reference](https://github.com/mindwork64/neolint/blob/main/docs/cli-reference.md)
-* [Configuration](https://github.com/mindwork64/neolint/blob/main/docs/configuration.md)
-* [Diagnostics](https://github.com/mindwork64/neolint/blob/main/docs/diagnostics.md)
-* [Troubleshooting](https://github.com/mindwork64/neolint/blob/main/docs/troubleshooting.md)
-* [Release pipeline](Release-Pipeline)
+Prebuilt macOS, ARM and 32-bit binaries are not part of this release. The release is a CLI tool; no graphical shell or runtime is bundled.

@@ -1,21 +1,11 @@
-# Parser
+# Legacy parser
 
-`src/parser.rs` is a hand-written recursive-descent/parser state machine over tokens. It validates syntax but deliberately does not construct a full AST.
+> This page documents the historical token-based parser only. It is not the default parser in v1.1.0.
 
-## Structure
+The Legacy parser remains available for compatibility through --engine legacy. It consumes the shared lexer token stream and produces the historical syntax diagnostics. Its implementation is in src/parser.rs.
 
-`Parser` tracks `current`, emitted diagnostics, state/default ordering, and whether an EOF diagnostic has already been reported. `run` dispatches top-level declarations/states; helper methods parse parameters, blocks, statements, expressions, call suffixes, components, and delimiters.
+The stable default is the independent typed AST parser in src/ast/parser.rs. The AST parser preserves the common PARxxx syntax contract and adds AST001/AST002 safety diagnostics.
 
-## Grammar strategy
+Compare mode runs the Legacy and AST engines over the same prepared token stream and reports semantic differences in the SEM001–SEM023 parity range.
 
-* Declarations and functions are distinguished by type/name/`(` lookahead.
-* Statements cover blocks, empty statements, locals, expressions, `if/else`, `for`, `while`, `do-while`, `return`, `jump`, labels, and state changes.
-* Expressions use precedence climbing. Assignment is right-associative; other binary operators use the verified LSL precedence table.
-* Vector/rotation `<...>` parsing uses context and a precedence floor to avoid confusing relational operators.
-* Assignment/increment targets are validated with token-range lvalue helpers.
-
-## Diagnostics
-
-`PAR001`, `PAR003`–`PAR014` are syntax errors. `PAR002` is intentionally unused. A missing token normally becomes `PAR007`; a missing expression is `PAR006` or `PAR005` depending on whether an operator was already consumed.
-
-The parser is syntax-only: symbol resolution, typing, return reachability, and semantic state/event rules belong to `semantic.rs`.
+See [AST parser](AST-Parser), [Engine selection and Compare](Engine-Selection-and-Compare) and [Execution pipeline](Execution-Pipeline).

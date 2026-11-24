@@ -1,30 +1,34 @@
-**[Neolint Wiki](Home)**
-
-* [Overview](Overview)
-* [Architecture](Architecture)
-* [Repository structure](Repository-Structure)
-* [Execution pipeline](Execution-Pipeline)
-
-**Modules**
-
-* [Main and CLI](Main-and-CLI)
-* [Library API](Library-API)
-* [Lexer](Lexer)
-* [Parser](Parser)
-* [Parser error recovery](Parser-Error-Recovery)
-* [Semantic analyzer](Semantic-Analyzer)
-* [Scope and type system](Scope-and-Type-System)
-* [Control flow and SEM011](Control-Flow-SEM011)
-
-**Diagnostics and engineering**
-
-* [Diagnostic reference](Diagnostic-Reference)
-* [State and event rules](State-and-Event-Rules)
-* [Diagnostic model](Diagnostic-Model)
-* [Built-in metadata](Built-in-Metadata)
-* [Testing strategy](Testing-Strategy)
-* [Design decisions and limitations](Design-Decisions-and-Limitations)
-* [Performance characteristics](Performance-Characteristics)
-* [CI and GitHub Actions](CI-and-GitHub-Actions)
-* [Release pipeline](Release-Pipeline)
-* [Maintenance scripts](Maintenance-Scripts)
+* [Home](Home)
+* **Overview**
+  * [Overview](Overview)
+  * [Architecture](Architecture)
+  * [Execution pipeline](Execution-Pipeline)
+  * [Engine selection and Compare](Engine-Selection-and-Compare)
+  * [Repository structure](Repository-Structure)
+* **Analysis engines**
+  * [AST parser](AST-Parser)
+  * [AST semantic analyzer](AST-Semantic-Analyzer)
+  * [Legacy parser](Parser)
+  * [Legacy semantic analyzer](Semantic-Analyzer)
+  * [Scope and type system](Scope-and-Type-System)
+* **Source preparation**
+  * [Preprocessor and source mapping](Preprocessor-and-Source-Mapping)
+  * [Firestorm preprocessor](Firestorm-preprocessor)
+* **Diagnostics**
+  * [Diagnostic model](Diagnostic-Model)
+  * [Diagnostic reference](Diagnostic-Reference)
+  * [Control flow and SEM011](Control-Flow-SEM011)
+  * [State and event rules](State-and-Event-Rules)
+* **Development**
+  * [Library API](Library-API)
+  * [Testing strategy](Testing-Strategy)
+  * [CI and GitHub Actions](CI-and-GitHub-Actions)
+  * [Performance characteristics](Performance-Characteristics)
+  * [Design decisions and limitations](Design-Decisions-and-Limitations)
+* **Release**
+  * [Release and installation](Release-and-installation)
+  * [Release pipeline](Release-Pipeline)
+* **User reference**
+  * [Getting started](Getting-started-and-CLI-reference)
+  * [LSL support and diagnostics](LSL-support-and-diagnostics)
+  * [Main and CLI](Main-and-CLI)

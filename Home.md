@@ -1,66 +1,53 @@
 # Neolint Wiki
 
-Neolint is a deterministic, offline-by-default, CLI-only Rust linter for Linden Scripting Language (LSL). This Wiki is the technical documentation for maintainers: architecture, module internals, algorithms, diagnostics, testing, and CI/CD. User installation and usage documentation lives in the repository `README.md` and `docs/`.
+Neolint is a deterministic, offline-by-default Rust linter and static analyzer for Linden Scripting Language (LSL). The stable release is **v1.1.0**. Its independent typed-AST engine is the default; the original token-based Legacy engine remains available for compatibility.
 
-## Repository
+This Wiki is the maintainer-oriented technical reference: architecture, modules, source preparation, analysis engines, diagnostics, algorithms, testing and releases. For user installation and everyday CLI usage, start with the [repository README](https://github.com/mindwork64/neolint#readme) and the [user documentation](https://github.com/mindwork64/neolint/tree/main/docs).
 
-* Source: <https://github.com/mindwork64/neolint>
-* Issues: <https://github.com/mindwork64/neolint/issues>
-* Releases: <https://github.com/mindwork64/neolint/releases>
+## Repository links
+
+- [Source code](https://github.com/mindwork64/neolint)
+- [Issues](https://github.com/mindwork64/neolint/issues)
+- [Pull requests](https://github.com/mindwork64/neolint/pulls)
+- [Releases](https://github.com/mindwork64/neolint/releases)
+- [v1.1.0 release](https://github.com/mindwork64/neolint/releases/tag/v1.1.0)
 
 ## Navigation
 
-### Orientation
-
-* [Overview](Overview)
-* [Architecture](Architecture)
-* [Repository structure](Repository-Structure)
-* [Execution pipeline](Execution-Pipeline)
-
-### Module reference
-
-* [Main and CLI](Main-and-CLI)
-* [Library API](Library-API)
-* [Lexer](Lexer)
-* [Parser](Parser)
-* [Parser error recovery](Parser-Error-Recovery)
-* [Semantic analyzer](Semantic-Analyzer)
-* [Scope and type system](Scope-and-Type-System)
-* [Control flow and SEM011](Control-Flow-SEM011)
-
-### Diagnostics
-
-* [Diagnostic reference](Diagnostic-Reference)
-* [State and event rules](State-and-Event-Rules)
-* [Diagnostic model](Diagnostic-Model)
-
-### Metadata and engineering
-
-* [Built-in metadata](Built-in-Metadata)
-* [Testing strategy](Testing-Strategy)
-* [Design decisions and limitations](Design-Decisions-and-Limitations)
-* [Performance characteristics](Performance-Characteristics)
-* [CI and GitHub Actions](CI-and-GitHub-Actions)
-* [Release pipeline](Release-Pipeline)
-* [Maintenance scripts](Maintenance-Scripts)
-
-### User-facing references
-
-* [Getting started and CLI](Getting-started-and-CLI-reference)
-* [LSL support and diagnostics](LSL-support-and-diagnostics)
-* [Release and installation](Release-and-installation)
-
-## Sources of truth
-
-* Shipped behavior: `main` and merged pull requests.
-* Diagnostic behavior: `src/`, tests, and [Diagnostic reference](Diagnostic-Reference).
-* Planned work: GitHub Issues only.
-* User documentation: repository `README.md` and `docs/`.
+| Subject | Pages |
+| --- | --- |
+| Current architecture | [Overview](Overview) · [Architecture](Architecture) · [Execution pipeline](Execution-Pipeline) |
+| Engines | [Engine selection and Compare](Engine-Selection-and-Compare) · [AST parser](AST-Parser) · [AST semantic analyzer](AST-Semantic-Analyzer) |
+| Historical implementation | [Legacy parser](Parser) · [Legacy semantic analyzer](Semantic-Analyzer) |
+| Preprocessor | [Preprocessor and source mapping](Preprocessor-and-Source-Mapping) · [Firestorm profile](https://github.com/mindwork64/neolint/blob/main/docs/firestorm-preprocessor.md) |
+| Diagnostics | [Diagnostic model](Diagnostic-Model) · [Diagnostic reference](Diagnostic-Reference) |
+| Public API | [Library API](Library-API) |
+| Development | [Repository structure](Repository-Structure) · [Testing](Testing-Strategy) · [CI](CI-and-GitHub-Actions) |
+| Delivery | [Release and installation](Release-and-installation) · [Release pipeline](Release-Pipeline) |
+| User documentation | [Getting started](Getting-started-and-CLI-reference) · [LSL support](LSL-support-and-diagnostics) |
 
 ## Current snapshot
 
-* Repository main: `5fb262b2c936e9b2a70f17f26aa43fd3bf244e8a`
-* Latest published release: `v1.0.0`
-* [PR #75](https://github.com/mindwork64/neolint/pull/75) merged the Rust internals documentation, technical Wiki and hardened CI/release workflow.
-* [PR #77](https://github.com/mindwork64/neolint/pull/77) merged SEM023 discarded-comparison lint support at `5fb262b2c936e9b2a70f17f26aa43fd3bf244e8a`; post-merge [CI run #326](https://github.com/mindwork64/neolint/actions/runs/44943936746) passed.
-* Main validation: 350 Rust tests and 9 Python tests pass.
+| Item | State |
+| --- | --- |
+| Stable version | **v1.1.0** |
+| Stable branch | main |
+| Main HEAD at this Wiki refresh | [e8c12398c2a357679886f86974410ae65feb4b63](https://github.com/mindwork64/neolint/commit/e8c12398c2a357679886f86974410ae65feb4b63) |
+| Default engine | AST |
+| Compatibility engine | Legacy, selected explicitly |
+| Differential tool | Compare |
+| Release binaries | Linux x86_64 and Windows x86_64 |
+| Minimum supported Rust | 1.75 |
+| Locally enumerated tests | 960 Rust test cases and 20 Python tests |
+
+The stable AST promotion is complete and included in v1.1.0. Follow-up issues #108–#111 are closed. Legacy retirement has not been part of this release.
+
+## Sources of truth
+
+- Shipped behavior: current main, tagged releases and merged pull requests.
+- Diagnostic codes: [docs/diagnostics.md](https://github.com/mindwork64/neolint/blob/main/docs/diagnostics.md).
+- CLI and configuration contracts: [docs/cli-reference.md](https://github.com/mindwork64/neolint/blob/main/docs/cli-reference.md) and [docs/configuration.md](https://github.com/mindwork64/neolint/blob/main/docs/configuration.md).
+- User-facing docs: [repository docs/](https://github.com/mindwork64/neolint/tree/main/docs).
+- Planned work: GitHub Issues and open PRs. Historical phase plans are not the current roadmap.
+
+Update the relevant Wiki page whenever implementation behavior changes. This Wiki explains the implementation; it must not override tests or shipped source.

@@ -1,49 +1,34 @@
 # Main and CLI
 
-`src/main.rs` owns process behavior only. It does not implement lexical, syntax, or semantic rules.
+The binary entry point is src/main.rs. It is intentionally a thin process boundary around the library pipeline.
 
-## Pipeline
+## Responsibilities
 
-```text
-env::args -> parse options/inputs -> load LintConfig -> collect paths
--> read source (files/stdin) -> lex -> parse -> analyze -> config.apply
--> print human/JSON -> exit code
-```
+- Parse command-line arguments and validate combinations.
+- Load optional project configuration.
+- Select AST, Legacy or Compare.
+- Select identity or full preprocessing and the dialect.
+- Add root files/directories or stdin as independent inputs.
+- Apply rule suppression, severity overrides and invocation-level diagnostic caps.
+- Render human output or JSON v1 and choose the exit code.
 
-## Options
+## Current command-line contract
 
-| Option | Behavior |
+The default engine is AST. Available engines are ast, legacy and compare. Preprocessing is enabled by --preprocess or by choosing --dialect firestorm. Include directories are repeatable with -I or --include-dir; -IDIR and --include-dir=DIR are accepted.
+
+The CLI recursively discovers .lsl files in directories. JSON output retains the established fields and adds optional origin and related fields for source provenance.
+
+## Exit codes
+
+| Code | Meaning |
 | --- | --- |
-| `-h`, `--help` | Print usage; exit 0. |
-| `-V`, `--version` | Print `neolint <CARGO_PKG_VERSION>`; exit 0. |
-| `--format human` | Default human diagnostics. |
-| `--format json` | JSON array output. |
-| `--config FILE` | Parse a configuration file before CLI overrides. |
-| `--disable RULES` | Comma-separated rule codes. |
-| `--severity RULE=LEVEL` | `error`, `warning`, or `info`. |
-| `--tokens` | Print lexer tokens before diagnostics; incompatible with JSON. |
+| 0 | No error-severity diagnostics remain |
+| 1 | At least one error-severity diagnostic remains |
+| 2 | Input, configuration, argument, read or preparation failure |
+| 3 | Compare reports unmatched semantic findings (unless code 2 takes precedence) |
 
-## Inputs
+## Detailed reference
 
-* Explicit files are accepted regardless of extension.
-* Directories are recursively scanned for `.lsl` files with case-insensitive extension matching.
-* Directory entries are sorted by file name; symlinks are skipped.
-* Duplicate displayed paths are removed.
-* `-` reads stdin and may appear only once.
-* No expanded inputs is an error (exit 2).
+The full option table and JSON schema are in [docs/cli-reference.md](https://github.com/mindwork64/neolint/blob/main/docs/cli-reference.md). Configuration is described in [docs/configuration.md](https://github.com/mindwork64/neolint/blob/main/docs/configuration.md).
 
-`collect_input_paths` resolves path/metadata failures before analysis. An unreadable file encountered later sets `input_failed`, while other files are still linted; the final exit is 2.
-
-## Rendering and exit codes
-
-Human output is `file:line:column: severity[code]: message`; clean files print `file: no diagnostics` unless `--tokens` is active. JSON is a single array with `file`, `code`, `severity`, `kind`, `message`, `line`, `column`, `end_line`, `end_column`, `start`, `end`.
-
-Exit codes:
-
-* `0` — no remaining error-severity diagnostics.
-* `1` — at least one error remains after configuration.
-* `2` — argument, configuration, input, or file-read error.
-
-Warnings/info are non-failing by default. `--severity` can escalate them.
-
-Source: [`src/main.rs`](https://github.com/mindwork64/neolint/blob/main/src/main.rs).
+See also [Configuration](Configuration).

@@ -1,32 +1,28 @@
 # Testing strategy
 
-## Layers
+Neolint uses unit, integration, fixture, boundary, metadata and documentation tests.
 
-| Layer | Location | Purpose |
-| --- | --- | --- |
-| Unit | `src/*.rs::tests` | Lexer/parser/semantic/config/diagnostic invariants. |
-| CLI integration | `tests/cli.rs` | Flags, exit codes, human/JSON, stdin, files, directories, config precedence. |
-| Grammar inventory | `tests/grammar_inventory.rs` | Supported constructs and malformed/recovery cases. |
-| Corpus | `corpus/`, `tests/corpus.rs` | Project-authored scripts + exact manifest diagnostics. |
-| State/vector contexts | `tests/state_change_contexts.rs`, `tests/vector_literal_contexts.rs` | Focused ambiguous syntax. |
-| Python metadata/docs | `scripts/test_*.py` | Metadata extraction and documentation consistency. |
-| Release smoke | `scripts/release-smoke.*`, release workflow | Actual packaged binaries on native OS. |
+## Test layers
 
-## Commands
+- **Unit tests** cover lexer, parser, AST, semantic rules, source management and preprocessing behavior.
+- **Integration tests** exercise the public pipeline and real CLI binary, including JSON and exit-code contracts.
+- **Fixture tests** cover valid, invalid and simulator-specific source examples.
+- **Boundary tests** validate limits at N and N+1 and verify bounded failure behavior.
+- **Differential tests** compare AST and Legacy behavior for the common SEM001–SEM023 contract.
+- **Metadata tests** validate built-in and deprecated-function data.
+- **Documentation tests** check diagnostic-code coverage and repository documentation contracts.
 
-```sh
-python3 -m unittest discover --start-directory scripts --pattern 'test_*.py'
-cargo fmt --all -- --check
-cargo clippy --all-targets --all-features -- -D warnings
-cargo test --all-targets --all-features
-RUSTDOCFLAGS="-D warnings" cargo doc --no-deps
-git diff --check
-```
+## Stable CI
 
-## Corpus rules
+CI runs formatting, Clippy, debug/release tests, Rustdoc, the Python maintenance tests, documentation contracts and Rust 1.75 MSRV tests. See [CI workflow](CI-and-GitHub-Actions).
 
-Fixtures are original/project-authored. The manifest records category, provenance, license, syntax validity, expected diagnostics/exit, limitations, and purpose. Add a fixture only when it provides durable coverage beyond a focused unit test. Never add third-party scripts without provenance/license review.
+## Important test invariants
 
-## Release checks
+- AST and Legacy must remain independent implementations.
+- Compare uses the same prepared token stream for both engines.
+- Prepared spans must resolve through their matching source map.
+- Preprocessor diagnostics must retain original source coordinates.
+- Resource caps must be tested at boundaries.
+- Uncertain semantic facts must not create speculative diagnostics.
 
-Native Linux/Windows builds run release-binary smoke tests and artifact validation. Checksums and archive members are verified before publication.
+Test counts can change as tests are added. Avoid hard-coding a count as a permanent release contract; CI results and the current test tree are the authority.

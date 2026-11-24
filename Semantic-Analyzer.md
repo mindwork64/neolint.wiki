@@ -1,30 +1,11 @@
-# Semantic analyzer
+# Legacy semantic analyzer
 
-`src/semantic.rs` is a collection of deterministic, bounded token-based passes. It is not a complete compiler symbol table and does not build an AST.
+> This page documents the historical token-based semantic analyzer only. It is not the default semantic implementation in v1.1.0.
 
-## Pass order
+The Legacy semantic analyzer remains selectable with --engine legacy. It performs its semantic checks over the historical token/scope representation and is retained as an independently maintained compatibility path.
 
-1. Duplicate global declarations (`SEM001`).
-2. Build `ScopeModel`: block scopes, parameters, globals/locals, initializer ranges.
-3. Explicit-cast checks (`SEM014`).
-4. Variable initializer/assignment/compound/component checks (`SEM015`–`SEM018`).
-5. Component reads (`SEM019`).
-6. Built-in calls/arity/types (`SEM002`, `SEM004`), deprecation (`SEM013`).
-7. User-function calls (`SEM005`, `SEM006`).
-8. Explicit return checks (`SEM008`).
-9. Jump labels/scopes (`SEM009`, `SEM010`).
-10. Missing-return CFG (`SEM011`).
-11. Event signatures (`SEM003`).
-12. State topology/state-change checks (`SEM020`–`SEM022`).
-13. Unresolved variable warnings (`SEM012`).
-14. Discarded standalone comparisons (`SEM023`), including unbraced if/else/while/for/do bodies; conservative around conditions, calls, side effects, used results and syntax errors.
+The default AST semantic analyzer operates on a typed AST and has separate scope, expression, call, flow and usage passes. SEM024–SEM026 exist only in AST.
 
-`ScopeModel` diagnostics are merged after construction; all other passes append to the same source-ordered vector.
+Compare mode fingerprints common semantic diagnostics SEM001–SEM023; it does not merge both analyzers or compare the AST-only rules.
 
-## Conservative policy
-
-Unknown extension functions and unknown extension event bodies are treated as environment-provided and skipped. Unknown types/values never become guessed diagnostics. Type inference covers proven literals, constants, casts, declarations, returns, and selected binary expressions only.
-
-## Resource bounds
-
-SEM011 skips a function if body tokens exceed 16,384, nodes exceed 4,096, edges exceed 8,192, or CFG depth exceeds 128. Constant condition evaluation is capped at 128 tokens and 64 nested levels. Invalid jump structures suppress SEM011 for that function to avoid cascades.
+See [AST semantic analyzer](AST-Semantic-Analyzer), [Engine selection and Compare](Engine-Selection-and-Compare) and [Diagnostic reference](Diagnostic-Reference).

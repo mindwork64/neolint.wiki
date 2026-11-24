@@ -1,20 +1,28 @@
 # Performance characteristics
 
-The linter is designed for small-to-medium scripts and deterministic corpus runs. It is not a high-throughput compiler service.
+Performance numbers are observations from reproducible workloads, not universal guarantees.
 
-## Complexity
+## IDE-like save-and-lint experiment
 
-* Lexer: linear in source bytes.
-* Parser: recursive descent, generally linear in tokens for well-formed input; bounded recovery prevent loops.
-* Scope construction: linear token scan plus scope-map updates.
-* Semantic passes: repeated linear scans, with bounded local expression inference.
-* SEM011: bounded CFG (16,384 body tokens, 4,096 nodes, 8,192 edges, 128 depth) per function.
-* Constant evaluation: 128 tokens / 64 nested levels.
+A 1,234-line Firestorm script was edited, atomically saved, then linted with a fresh CLI process. Ten measured runs per engine followed warm-up runs. Median end-to-end save plus lint time on the Ryzen 5 2600X Linux host:
 
-## Practical smoke
+| Engine | Median |
+| --- | ---: |
+| Legacy | 9.328 ms |
+| AST | 9.916 ms |
+| Compare | 10.944 ms |
 
-On the release Linux binary, large corpus fixtures complete in ≈0.00s at ~3 MB RSS; the full 29-file corpus completes in ≈0.00s at ~3.5 MB RSS in the local validation environment. These are smoke observations, not benchmark guarantees.
+AST was about 6.3% slower than Legacy in this particular single-file cycle. This is a fresh-process CLI measurement, not incremental parsing or a long-running editor session.
 
-## Constraints
+## Corpus result
 
-Malformed or very large functions may skip SEM011 rather than exhaust resources. No cache is shared between files; directory runs process each file independently, which keeps behavior deterministic and simple.
+A smaller corpus batch showed a larger difference between engines. Batch startup, per-file preparation and analyzer work make that result unsuitable as a direct proxy for a developer editing one file.
+
+## Interpretation
+
+- AST is the architectural default; the measured single-file difference was small on the tested host.
+- Compare intentionally performs more work because it runs both engines.
+- Timing is not a CI gate.
+- These results do not establish performance on other operating systems, hardware or project sizes.
+
+The benchmark method and synthetic workloads are described in [AST stabilization evidence](https://github.com/mindwork64/neolint/blob/main/docs/architecture/ast-stabilization.md).

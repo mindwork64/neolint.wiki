@@ -1,27 +1,52 @@
 # Overview
 
-Neolint validates LSL source with a deliberately bounded pipeline:
+Neolint is a local static analyzer for Linden Scripting Language. In v1.1.0, the independent typed-AST engine is the default. The token-based Legacy engine remains available as a compatibility option, and Compare runs both engines to expose differences.
 
-```text
-source -> lexer tokens -> syntax validation -> conservative semantic passes -> diagnostics
-```
+## Current analysis model
 
-The library exposes three entry points: `lex`, `parse`, and `analyze`. The CLI adds configuration, file/directory/stdin input handling, human/JSON rendering, and exit-code policy.
+A root input is analyzed as an independent unit:
 
-## Scope
+~~~text
+root input
+  -> SourceManager / AnalysisUnit
+  -> identity preparation OR full LSL / Firestorm preprocessing
+  -> PreparedSource + SourceMap (prepared paths)
+  -> shared lexer
+  -> AST | Legacy | Compare
+  -> resolve findings to original source locations
+  -> config filtering and display limits
+  -> human or JSON v1 output
+~~~
 
-* Seven LSL value types: `integer`, `float`, `string`, `key`, `list`, `vector`, `rotation`.
-* Global declarations and user functions; `default` and named states; canonical event handlers.
-* Statements, expressions, assignments, casts, jumps, loops, and state changes.
-* Stable `LEX`, `PAR`, and `SEM` diagnostic families.
-* Deterministic, offline analysis using vendored built-in metadata.
+Preprocessing is optional. The default AST path uses identity preparation when preprocessing is disabled. Identity preparation preserves source bytes and creates source mapping; it does not expand macros or includes. Full preprocessing is enabled by --preprocess or --dialect firestorm.
 
-## Non-goals
+## Engines
 
-* A full AST or a compatibility-complete LSL compiler.
-* Executing scripts or proving runtime behavior.
-* Guessing type/value/API behavior that cannot be proven from tokens and metadata.
-* GUI, IDE, LSP, web service, or autofix.
-* Treating unknown simulator extensions as known LSL.
+- **AST** — independent typed syntax tree and AST semantic passes; stable default.
+- **Legacy** — historical token-based parser and semantic analyzer; available with --engine legacy.
+- **Compare** — runs both implementations on the same prepared token stream and reports semantic differences. It is a maintainer tool, not a third merged analyzer.
 
-A clean lint result is not a guarantee that the official compiler or a simulator accepts the script.
+Compare fingerprints SEM001–SEM023. AST-only SEM024–SEM026 are outside the parity comparison.
+
+## Analysis coverage
+
+- LSL lexer, declarations, expressions, statements, states and events.
+- Standard LSL preprocessing, macros, conditionals and local includes.
+- Firestorm preprocessing profile and separately gated syntax extensions.
+- Lexical, syntax, preprocessor, semantic and lint diagnostics.
+- Source maps for transformed input and original-file related locations.
+- Rule suppression, severity overrides, human output and JSON v1.
+
+## Boundaries
+
+Neolint is not the official compiler and does not guarantee simulator acceptance. Unknown extension APIs and unresolved types are treated conservatively rather than guessed. Network includes, GUI, autofix, incremental analysis and runtime simulation are outside the current product scope.
+
+## Related pages
+
+- [Architecture](Architecture)
+- [Execution pipeline](Execution-Pipeline)
+- [Engine selection and Compare](Engine-Selection-and-Compare)
+- [AST parser](AST-Parser)
+- [AST semantic analyzer](AST-Semantic-Analyzer)
+- [Legacy parser](Parser)
+- [Legacy semantic analyzer](Semantic-Analyzer)
