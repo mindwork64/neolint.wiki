@@ -10,7 +10,7 @@ The engine is selected through CLI or project configuration:
 | Legacy | --engine legacy | engine = legacy |
 | Compare | --engine compare | engine = compare |
 
-AST is the v1.1.0 default. Legacy remains available for compatibility. Compare is a differential-analysis mode.
+AST became the default in v1.1.0 and remains the default in the current v1.3.0 release. Legacy remains available for compatibility. Compare is a differential-analysis mode.
 
 ## Execution model
 
@@ -36,6 +36,6 @@ These rules intentionally do not belong to the SEM001–SEM023 differential pari
 
 ## Why keep two engines?
 
-The separation preserves historical behavior and provides a reference for regression comparison. It also avoids turning a migration tool into a permanent production dependency. Legacy retirement is a separate decision, not part of v1.1.0.
+The separation preserves historical behavior and provides a reference for regression comparison. It also avoids turning a migration tool into a permanent production dependency. Legacy retirement is a separate decision and is not part of the v1.3.0 release scope.
 
 See [AST semantic analyzer](AST-Semantic-Analyzer), [Legacy semantic analyzer](Semantic-Analyzer) and [Design decisions and limitations](Design-Decisions-and-Limitations).

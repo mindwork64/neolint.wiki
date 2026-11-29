@@ -1,18 +1,7 @@
 # Configuration
 
-Project configuration is represented by LintConfig and can be loaded through the CLI --config option. It controls rule suppression, severity overrides, engine selection and preprocessing-related settings.
+NeoLint configuration is line-oriented (key = value), not TOML, YAML or JSON. Configuration applies to rule suppression and severity, preprocessing, include directories, target profiles, engine selection and the OSSL allowlist.
 
-Example:
+In v1.3.0, multi-script projects add a manifest-level configuration chain: defaults → project config → per-script config → invocation-wide --config overlay → command-line flags. Every script gets its own effective configuration.
 
-~~~ini
-disable = SEM001, SEM003
-severity.SEM004 = warning
-engine = ast
-~~~
-
-CLI options can also specify rule suppression and severity for one invocation. The CLI reference and configuration guide define precedence and accepted syntax:
-
-- [Configuration guide](https://github.com/mindwork64/neolint/blob/main/docs/configuration.md)
-- [CLI reference](https://github.com/mindwork64/neolint/blob/main/docs/cli-reference.md)
-
-Preprocessing uses the selected dialect and include directories. Include directories require preprocessing to be enabled. Firestorm switch and lazy-list parsing are separate gates; the Firestorm dialect selection does not silently enable every optional syntax extension.
+For exact accepted settings, validation behavior and precedence, use the canonical [configuration guide](https://github.com/mindwork64/neolint/blob/main/docs/configuration.md) and [project model guide](https://github.com/mindwork64/neolint/blob/main/docs/project-model.md).

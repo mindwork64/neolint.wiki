@@ -1,25 +1,24 @@
 # Release and installation
 
-## Current stable release
+## Current stable release: v1.3.0
 
-The latest stable release covered by this Wiki snapshot is **v1.1.0**.
+NeoLint **v1.3.0** was published on 2026-11-29.
 
-- [Release notes and assets](https://github.com/mindwork64/neolint/releases/tag/v1.1.0)
-- [All releases](https://github.com/mindwork64/neolint/releases)
+- [Release notes and all six assets](https://github.com/mindwork64/neolint/releases/tag/v1.3.0)
+- [Getting started and installation guide](https://github.com/mindwork64/neolint/blob/main/docs/getting-started.md)
 
-## Supported prebuilt targets
-
-| Target | Archive |
+| Package | Asset |
 | --- | --- |
-| Linux x86_64 | neolint-v1.1.0-x86_64-unknown-linux-gnu.tar.gz |
-| Windows x86_64 | neolint-v1.1.0-x86_64-pc-windows-msvc.zip |
+| Linux x86_64 CLI + LSP | neolint-v1.3.0-x86_64-unknown-linux-gnu.tar.gz |
+| Windows x86_64 CLI + LSP | neolint-v1.3.0-x86_64-pc-windows-msvc.zip |
+| VS Code extension | neolint-vscode-0.2.0.vsix |
 
-Each archive has an adjacent SHA-256 checksum file. The repository getting-started guide documents verification and installation.
+Each package has an adjacent SHA-256 sidecar. Verify the archive or VSIX against that sidecar before installation. Platform archives contain both neolint and neolint-lsp; the VSIX contains the production vscode-languageclient dependency. Node.js is not required on the machine where the extension is installed.
 
-## Release contents
+## Supported platforms and scope
 
-v1.1.0 promotes the independent typed-AST engine to the default. Legacy remains available explicitly, and Compare remains a differential maintenance mode. The release includes the preprocessing/source-map pipeline, Firestorm profile, diagnostic JSON v1 additions and AST-only SEM024–SEM026 checks.
+Prebuilt binaries are provided for Linux x86_64 (glibc) and Windows x86_64 (MSVC). macOS, ARM, 32-bit and other targets are not part of the v1.3.0 release matrix. The VS Code extension is distributed from GitHub Releases; Marketplace publication is not configured.
 
-## Scope
+## Release integrity
 
-Prebuilt macOS, ARM and 32-bit binaries are not part of this release. The release is a CLI tool; no graphical shell or runtime is bundled.
+The v1.3.0 tag points to 39aba1088475a2bddb669cf32474e1e9c0759c61. The tagged Actions build validated Linux and Windows archives, CLI/LSP smoke tests, VSIX contents and SHA-256 checksums. The public release assets are the release source of truth; do not substitute a later local or verification rebuild for a published asset.

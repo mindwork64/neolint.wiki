@@ -1,6 +1,6 @@
 # AST semantic analyzer
 
-The AST semantic analyzer is the default semantic engine in v1.1.0. It analyzes the typed AST and does not reuse the Legacy token-walking rule implementation.
+The AST semantic analyzer remains the default semantic engine in v1.3.0. It analyzes the typed AST and does not reuse the Legacy token-walking rule implementation. It was introduced as the default in v1.1.0; subsequent releases expanded its rule coverage.
 
 ## Pass structure
 
@@ -24,7 +24,7 @@ The implementation is organized around reusable facts and scoped information:
 | SEM022–SEM023 | State targets and discarded comparisons |
 | SEM024–SEM026 | AST-only unused and unreachable-code lint rules |
 
-Exact conditions and conservative boundaries are maintained in the [Diagnostic reference](Diagnostic-Reference).
+The table above summarizes the original AST promotion. The current AST-only rule set extends through SEM058, including control-flow, math-domain, target API, operator/type and LSLint-compatibility checks. Exact conditions and conservative boundaries are maintained in the [complete diagnostic reference](Diagnostic-Reference) and canonical [docs/diagnostics.md](https://github.com/mindwork64/neolint/blob/main/docs/diagnostics.md).
 
 ## Reliability and conservative behavior
 

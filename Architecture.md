@@ -49,6 +49,6 @@ CLI process handling and language analysis are separated. Language rules live in
 
 ## Compatibility policy
 
-AST is the stable default. Legacy remains available and intentionally separate. It has not been removed or implicitly deprecated by v1.1.0.
+AST remains the stable default in v1.3.0. Legacy remains available and intentionally separate; it has not been removed or deprecated.
 
 See [Execution pipeline](Execution-Pipeline), [Preprocessor and source mapping](Preprocessor-and-Source-Mapping) and [Engine selection and Compare](Engine-Selection-and-Compare).

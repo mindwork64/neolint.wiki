@@ -1,52 +1,44 @@
 # Overview
 
-Neolint is a local static analyzer for Linden Scripting Language. In v1.1.0, the independent typed-AST engine is the default. The token-based Legacy engine remains available as a compatibility option, and Compare runs both engines to expose differences.
+NeoLint is a deterministic, offline-by-default static analyzer for Linden Scripting Language (LSL). The current stable release is v1.3.0. The independent typed-AST engine is the default; the token-based Legacy engine remains available for compatibility, and Compare runs both engines to expose differences.
 
 ## Current analysis model
 
-A root input is analyzed as an independent unit:
-
 ~~~text
-root input
-  -> SourceManager / AnalysisUnit
+root script (or one project-manifest entry)
+  -> AnalysisRun / AnalysisUnit
   -> identity preparation OR full LSL / Firestorm preprocessing
-  -> PreparedSource + SourceMap (prepared paths)
-  -> shared lexer
+  -> PreparedSource + SourceMap
   -> AST | Legacy | Compare
-  -> resolve findings to original source locations
-  -> config filtering and display limits
+  -> source-map diagnostic rendering
+  -> config filtering and bounded display
   -> human or JSON v1 output
 ~~~
 
-Preprocessing is optional. The default AST path uses identity preparation when preprocessing is disabled. Identity preparation preserves source bytes and creates source mapping; it does not expand macros or includes. Full preprocessing is enabled by --preprocess or --dialect firestorm.
+A project manifest coordinates multiple roots but does not merge their globals, functions, states or symbol tables. Each root has independent preprocessing, parsing, semantic analysis and effective configuration.
 
-## Engines
+## User-facing components
 
-- **AST** — independent typed syntax tree and AST semantic passes; stable default.
-- **Legacy** — historical token-based parser and semantic analyzer; available with --engine legacy.
-- **Compare** — runs both implementations on the same prepared token stream and reports semantic differences. It is a maintainer tool, not a third merged analyzer.
-
-Compare fingerprints SEM001–SEM023. AST-only SEM024–SEM026 are outside the parity comparison.
+- **CLI** — lint individual scripts, directory trees, standard input and manifest-driven multi-script projects.
+- **Language server** — neolint-lsp communicates through LSP over stdio and reuses the same Rust analysis API.
+- **VS Code extension** — live diagnostics, hover, definition, context-aware completion and the safe SEM041 quick fix. It is distributed as a VSIX.
 
 ## Analysis coverage
 
-- LSL lexer, declarations, expressions, statements, states and events.
-- Standard LSL preprocessing, macros, conditionals and local includes.
-- Firestorm preprocessing profile and separately gated syntax extensions.
-- Lexical, syntax, preprocessor, semantic and lint diagnostics.
-- Source maps for transformed input and original-file related locations.
-- Rule suppression, severity overrides, human output and JSON v1.
+- LSL lexer, parser, typed AST and semantic checks.
+- Standard LSL and opt-in Firestorm preprocessing, macros and local includes.
+- Runtime target profiles for Second Life and pinned OpenSim API catalogues.
+- Lexical, syntax, preprocessor, semantic and lint diagnostics (see complete [Diagnostic Reference](Diagnostic-Reference)).
+- Source maps, related locations, rule suppression, severity overrides and JSON v1.
 
 ## Boundaries
 
-Neolint is not the official compiler and does not guarantee simulator acceptance. Unknown extension APIs and unresolved types are treated conservatively rather than guessed. Network includes, GUI, autofix, incremental analysis and runtime simulation are outside the current product scope.
+NeoLint is not the official compiler and does not guarantee simulator acceptance. Unknown extension APIs and unresolved types are treated conservatively. Cross-file include navigation and workspace-wide symbol indexing are not implemented in the current LSP; each root is analyzed independently. Incremental parsing/AST reuse is not implemented.
 
 ## Related pages
 
 - [Architecture](Architecture)
 - [Execution pipeline](Execution-Pipeline)
 - [Engine selection and Compare](Engine-Selection-and-Compare)
-- [AST parser](AST-Parser)
-- [AST semantic analyzer](AST-Semantic-Analyzer)
-- [Legacy parser](Parser)
-- [Legacy semantic analyzer](Semantic-Analyzer)
+- [Project model](Project-Model)
+- [Language server and VS Code](Language-Server-and-VS-Code)

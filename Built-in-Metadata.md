@@ -1,26 +1,7 @@
 # Built-in metadata
 
-`src/builtins.rs` parses vendored snapshots once into `LslDefinitions`:
+NeoLint ships offline snapshots of canonical Second Life LSL metadata and pinned OpenSimulator API catalogues. The catalogues cover functions and overload signatures, OSSL functions, events and constants for supported target profiles.
 
-* `data/lsl-builtins.txt` — function/event prototypes and constants.
-* `data/lsl-deprecated.txt` — canonical deprecated function names.
-* `data/README.md` — provenance, pinned revision, attribution.
-* `LICENSES/LINDEN-RESEARCH-MIT.txt` — separate upstream MIT notice.
+OpenSim profiles are version-pinned; OSSL availability on a particular region is not inferred. OSSL usage can be checked against an explicit project allowlist.
 
-## Format
-
-`lsl-builtins.txt` lines are either generated prototypes (`return name(type arg, ...)`, `event name(...)`, `const type NAME = value`) or comments. The loader preserves parameter order, return type, event markers, and constant values. Deprecated names are a separate newline list.
-
-## Lookup policy
-
-* Built-in functions drive SEM002/SEM004 arity/type checks.
-* Events drive SEM003 and state/event rules.
-* Integer constants participate in type inference and constant condition evaluation.
-* Deprecated functions drive SEM013; SLua-only metadata is not imported.
-* God-only built-ins are excluded from SEM021 namespace collisions.
-
-## Update procedure
-
-Metadata is updated only by a maintainer action through `scripts/update-lsl-builtins.sh`; normal analysis never downloads data. Each refresh must preserve the pinned upstream revision and license attribution. `scripts/test_extract_lsl_deprecated.py` validates deprecation extraction.
-
-See repository `data/README.md` and the separate upstream notice. The project's MIT OR Apache-2.0 license does not relicense vendored Linden Research data.
+The authoritative provenance, pinned commits, API version matrix, generation process and licensing notices are maintained in [data/README.md](https://github.com/mindwork64/neolint/blob/main/data/README.md).

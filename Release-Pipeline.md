@@ -1,25 +1,25 @@
 # Release pipeline
 
-The authoritative release automation is .github/workflows/release.yml.
+The authoritative automation is [.github/workflows/release.yml](https://github.com/mindwork64/neolint/blob/main/.github/workflows/release.yml). Release preparation, tagged builds and publication are distinct steps.
 
-## Flow
+## Current baseline
 
-1. Build release binaries for the supported targets.
-2. Run the release validation/smoke checks.
-3. Package target-specific archives.
-4. Generate SHA-256 checksum files.
-5. Validate archive contents and naming.
-6. Publish a GitHub Release only when the workflow is explicitly dispatched with publishing enabled for a valid version tag.
+The current stable release is [NeoLint v1.3.0](https://github.com/mindwork64/neolint/releases/tag/v1.3.0), published 2026-11-29 from tag commit 39aba1088475a2bddb669cf32474e1e9c0759c61.
 
-Tag builds and publication are separate actions. A tag alone does not automatically publish a release.
+## Flow for future releases
 
-## Current targets
+1. Prepare version metadata, changelog, README and installation docs in a dedicated PR.
+2. Run CI and obtain Codex review; merge only after approval.
+3. Create and push a new version tag from the reviewed main commit.
+4. The tag workflow builds Linux and Windows CLI/LSP archives, packages the VSIX, generates SHA-256 sidecars, and validates contents and smoke tests.
+5. Publish only by explicitly dispatching the release workflow with publish=true for the validated tag.
 
-- x86_64-unknown-linux-gnu
-- x86_64-pc-windows-msvc
+A tag-triggered build alone does not publish a GitHub Release. Existing stable tags and release assets must not be moved or overwritten; a correction should use a new version.
 
-## Current version
+## Targets and packages
 
-v1.1.0 is the current stable release in this Wiki snapshot. Do not reuse or move an existing stable tag. Update release notes, version metadata and assets together.
+- x86_64-unknown-linux-gnu — CLI + LSP archive
+- x86_64-pc-windows-msvc — CLI + LSP archive
+- VS Code extension — VSIX, versioned independently from the Rust package
 
-See [CI and GitHub Actions](CI-and-GitHub-Actions), [Release and installation](Release-and-installation) and the [workflow source](https://github.com/mindwork64/neolint/blob/main/.github/workflows/release.yml).
+See [CI and GitHub Actions](CI-and-GitHub-Actions) and the [workflow source](https://github.com/mindwork64/neolint/blob/main/.github/workflows/release.yml).

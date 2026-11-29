@@ -11,9 +11,13 @@
   * [Legacy parser](Parser)
   * [Legacy semantic analyzer](Semantic-Analyzer)
   * [Scope and type system](Scope-and-Type-System)
+* **Project and editor integration**
+  * [Project model](Project-Model)
+  * [Language server and VS Code](Language-Server-and-VS-Code)
 * **Source preparation**
   * [Preprocessor and source mapping](Preprocessor-and-Source-Mapping)
   * [Firestorm preprocessor](Firestorm-preprocessor)
+  * [Built-in metadata](Built-in-Metadata)
 * **Diagnostics**
   * [Diagnostic model](Diagnostic-Model)
   * [Diagnostic reference](Diagnostic-Reference)
@@ -31,4 +35,3 @@
 * **User reference**
   * [Getting started](Getting-started-and-CLI-reference)
   * [LSL support and diagnostics](LSL-support-and-diagnostics)
-  * [Main and CLI](Main-and-CLI)
